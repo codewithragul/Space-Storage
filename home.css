@@ -1,0 +1,223 @@
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 300vh;
+
+}
+
+.sidebar.hidden {
+  transform: translateX(-100%);
+}
+
+.btn{
+  position: fixed;
+    margin-top: -100px;
+    color: white;
+    
+}
+
+.btn.hidden {
+  transform: translateX(-100%);
+}
+.btn:hover{
+  backdrop-filter: blur(20px);
+        box-shadow: 0 8px 16px 0 black;
+        color: white;
+
+}
+.offcanvas.offcanvas-start{
+  backdrop-filter: blur(20px);
+  background: transparent;
+  
+}
+.btn-close{
+    color: white;
+    background-color: white;
+}
+.btn-close:hover{
+    border-color: white;
+}
+.highlight li:hover{
+    color: white;
+    cursor: pointer;
+
+}
+h5{
+  color: white;
+ text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff;
+  -webkit-text-stroke: 2px #00bfff;
+}
+.highlight ul{
+    gap: 10px;
+    list-style: none;
+}
+.highlight li{
+    margin-bottom: 20px;
+    font-size: 35px;
+}
+.highlight a{
+    text-decoration: none;
+    color: white;
+    transition: 0.2s;
+}
+.highlight a:hover{
+     -webkit-text-stroke: 0.5px white;
+     color: transparent;
+}
+.controls{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 70px;
+}
+header h2{
+  margin-top: 20px;
+  text-decoration: underline skyblue;
+  text-align: center;
+  font-family: "BBH Sans Bartle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 60PX;
+  height: 75PX;
+  background: transparent;
+  backdrop-filter: blur(10px);
+  color: white;
+ text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff;
+  -webkit-text-stroke: 2px #00bfff; 
+}
+
+
+
+
+    .controls {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .controls input, .controls button {
+      margin: 5px;
+      padding: 10px;
+    }
+.Upload{
+  color: white;
+  display: flex;
+  margin-left: 200px;
+  margin-top: 300px;
+}
+.video1{
+  width: 350px;
+  height: 350px;
+  margin-top: -150px;
+  margin-left: 130px;
+  border-radius: 20px;
+}
+.video2{
+  
+  width: 350px;
+  height: 350px;
+  margin-top: -50px;
+  margin-left: 150px;
+  border-radius: 20px;
+}
+.lock h3{
+  color: skyblue;
+  display: flex;
+  margin-left: 700px;
+  margin-top: -180px;
+}
+.video3{
+  
+  width: 350px;
+  height: 350px;
+  margin-top: 200px;
+  margin-left: 850px;
+  border-radius: 20px;
+}
+.tags h3{
+  color: white;
+  display: flex;
+  margin-left: 200px;
+  margin-top: -220px;
+}
+.video4{
+  
+  width: 350px;
+  height: 350px;
+  margin-top: 150px;
+  margin-left: 150px;
+  border-radius: 20px;
+}
+.access h3{
+  color: skyblue;
+  display: flex;
+  margin-left: 700px;
+  margin-top: -200px;
+}
+.video5{
+
+  width: 350px;
+  height: 350px;
+  margin-top: 150px;
+  margin-left: 850px;
+  border-radius: 20px;
+  transition: transform 0.5s ease-in-out;
+}
+@keyframes zoomin {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.share h3{
+  color: white;
+  display: flex;
+  margin-left: 160px;
+  margin-top: -220px;
+}
+footer {
+  backdrop-filter: blur(10px);
+  background: transparent;
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  animation: footer;
+}
+@keyframes footer {
+  0% { backdrop-filter: blur(20px);}
+  50% { backdrop-filter: blur(10px);}
+  100% { background-color: black;}
+}
+h3{
+   font-family: "BBH Sans Bartle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.back-video{
+            position: fixed;
+           top: 0;
+            left: 0;
+            z-index: -1;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            background-size: cover;
+            background-repeat: no-repeat;
+           
+        }
+        .btn-close{
+          color: white;
+        }
+
+@media (max-width: 600px) {
+  #bg-video {
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+ .content h1 {
+    font-size: 18px;
+  }

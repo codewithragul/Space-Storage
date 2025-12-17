@@ -1,0 +1,233 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins',sans-serif;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.back-video{
+            position: absolute;
+           top: 0;
+           right: 0;
+            z-index: -1;
+            height: 100vh;
+            width: 100vw;
+            object-fit: cover;
+            filter: brightness(0.7);
+           
+           
+        }
+        header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1;
+        }
+        header h2{
+            color: white;
+            user-select: none;
+            text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff;
+  -webkit-text-stroke: 2px #00bfff;
+        }
+        header h2:hover{
+            -webkit-text-stroke: 0.5px white;
+           color: transparent;     
+        }
+        header nav a{
+            position: relative;
+            font-size: 1.1em;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 40px;
+            transition: color .5s ease;
+        }
+        header nav a::after{
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            height: 3px;
+            width: 100%;
+            background: white;
+            border-radius: 5px;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .5s ease;
+        }
+        .navbar a:hover::after{
+    transform-origin: left;
+    transform: scaleX(1);
+        }
+        .navbar a:hover{
+            color: skyblue;
+        }
+        .form{
+            width: 400px;
+            height: 500px;
+            color: aliceblue;
+            background: transparent;
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 1;
+            border-radius: 20px;
+                border: 2px solid rgb(255, 255, 255, .5);
+
+        }
+        .form h2{
+            text-align: center;
+            font-size: 2em;
+            padding: 20px 0;
+            user-select: none;
+        }
+        .form .email{
+            position: relative;
+            width: 65%;
+            /* padding: 10px 20px; */
+            background: transparent;
+            border: none;
+            outline: none;
+            border-bottom: 2px solid white;
+            font-size: 1em;
+            color: white;
+            margin-top: 65px;
+            margin-left: 70px;
+        }
+         .form .password{
+            position: relative;
+            width: 65%;
+            background: transparent;
+            border: none;
+            outline: none;
+            border-bottom: 2px solid white;
+            font-size: 1em;
+            color: white;
+            margin-top: 65px;
+            margin-left: 70px;
+        }
+        .input-box1 label{
+            position: absolute;
+            left: 70px;
+            top: 100px;
+            color: white;
+            margin-top: 20px;
+            font-size: 1em;
+            pointer-events: none;
+            transition: .5s;
+        }
+
+
+        .password-label{
+            position: absolute;
+            left: 70px;
+            top: 200px;
+            color: white;
+            margin-top: 20px;
+            font-size: 1em;
+            pointer-events: none;
+            transition: .5s;
+        }
+        .input-box1 input:focus~label,
+.input-box1 input:valid~label {
+    top: 85px;
+}
+.input-box input:focus~label,
+.input-box input:valid~label {
+    top: 185px;
+}
+        
+        .icon1{
+            position: absolute;
+            left: 300px;
+            top: 130px;
+            font-size: 1.2em;
+            color: white;
+        }
+        .icon{
+            position: absolute;
+            left: 300px;
+            top: 230px;
+            font-size: 1.2em;
+            color: white;
+        }
+        .form button{
+     width: 130px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid white;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    color: white;
+    font-weight: 500;
+    margin-left: 130px;
+    margin-top: 40px;
+    transition: .5s;
+}
+.form button:hover{
+    background: rgb(125, 171, 189);
+    color: black;
+}
+.forgot{
+    font-size: .9em;
+    color: white;
+    font-weight: 500;
+    margin: -15px 0 15px;
+    display: flex;
+}
+.forgot label input {
+    accent-color:white;
+    margin-right: 3px;
+}
+.forgot a {
+    color: skyblue;
+    text-decoration: none;
+    margin-left: 50px;
+    margin-top:20px ;
+}
+.forgot a:hover{
+    text-decoration: underline skyblue;
+    color: white;
+}
+input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+        accent-color:white;
+        margin-left: 70px;
+        margin-top: 20px;
+    cursor: pointer;
+}
+.login-register{
+    font-size: .9em;
+    color: white;
+    text-align: center;
+    font-weight: 500;
+    margin: 55px 0 10px;
+
+}
+
+.login-register p a{
+    margin-left: 15px;
+    -webkit-text-stroke: 0.4px white;
+           color: transparent;
+    text-decoration: none;
+    font-weight: 600;
+
+
+}
+.login-register p a:hover{
+    text-decoration: underline;
+}

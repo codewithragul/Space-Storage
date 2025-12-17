@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Storage</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      background: url(156308.jpg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: auto;
+    }
+        header {
+          text-decoration: underline skyblue;
+          margin-top: 20px;
+            text-align: center;
+  font-family: "BBH Sans Bartle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 60PX;
+  background: transparent;
+  backdrop-filter: blur(10px);
+  color: white;
+  text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff;
+  -webkit-text-stroke: 2px #00bfff;
+
+        }
+
+  
+
+    .controls {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .btn-close{
+    color: white;
+    background-color: white;
+}
+
+   
+    .controls input{
+                width: 200px;
+    padding: 10px;
+    margin-top: 150px;
+    border-radius: 20px;
+    background: transparent;
+    text-decoration: none;
+        backdrop-filter: blur(10px);
+            box-shadow: 0 8px 16px 0 black;
+            margin-left: 30px;
+            color: white;
+    }
+    .controls input:hover{
+      border-color: white;
+    }
+    .controls button{
+        border-radius: 20px;
+        padding: 10px;
+        margin-left: 20px;
+        color: white;
+        width: 100px;
+        height: 40px;
+        transition: width 1s, height 1s;
+    }
+    .controls button:hover{
+      border-color: white;
+      backdrop-filter: blur(150px);
+      color: white;
+      width: 130px;
+      height: 55px;
+    }
+    .controls button{
+         box-shadow: 0 8px 16px 0 black;
+              background: transparent;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+      overflow: hidden;
+      width: 250px;
+      transition: transform 0.3s;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      box-shadow: 0 8px 16px 0 black;
+      background: transparent;
+      backdrop-filter: blur(20px);
+      color: black;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+   .btn {
+    position: fixed;
+            margin-top: -50px;
+            color: white;
+            margin-left: 8px;
+        }
+    .btn:hover {
+      color: white;
+            box-shadow: 0 8px 16px 0 black ;
+            backdrop-filter: blur(10px);
+
+        }
+    .highlight li:hover{
+    color: white;
+    cursor: pointer;
+
+}
+.highlight ul{
+    gap: 10px;
+    list-style: none;
+}
+.highlight li{
+    margin-bottom: 20px;
+    font-size: 35px;
+}
+.highlight a{
+    text-decoration: none;
+    color: white;
+    transition: 0.2s;
+}
+.highlight a:hover{
+     -webkit-text-stroke: 0.5px white;
+           color: transparent;
+}
+h5{
+  color: white;
+ text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff;
+  -webkit-text-stroke: 2px #00bfff;
+}
+.offcanvas.offcanvas-start{
+  backdrop-filter: blur(20px);
+  background: transparent;
+  
+}
+ .back-video{
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            height: 100vh;
+            width: 100vw;
+            object-fit: cover;
+            filter: brightness(0.7);
+           
+        }
+        input::placeholder{
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+        }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+
+    <video autoplay loop muted playsinline class="back-video">
+      <source src="videos/earth.mp4" type="video/mp4">
+    </video>
+
+
+     <header>
+        <h2>SPACE STORAGE</h2>
+    </header>
+        </div>
+    <button class="btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#staticBackdrop" aria-controls="staticBackdrop">
+      <i class="fa-solid fa-bars"></i>
+  
+</button>
+
+
+<div class="offcanvas offcanvas-start" data-bs-backdrop="static" tabindex="-1" id="staticBackdrop" aria-labelledby="staticBackdropLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="staticBackdropLabel">SPACE STORAGE</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div>
+ <aside class="highlight" id="highlight">
+   <ul>
+    <li><i class="fa-solid fa-igloo"></i>   <a href="home.html">Home</a></li>
+                        <li><i class="fa-solid fa-image"></i>   <a href="photos.html">Photos</a></li>
+                        <li><i class="fa-solid fa-sd-card"></i>  <a href="savedphoto.html">Saved Photos</a></li>
+                        <li><i class="fa-solid fa-arrow-right-from-bracket"></i>   <a href="index.html">Logout</a></li>
+  </ul>
+</aside>
+    </div>
+  </div>
+</div>
+  <div class="controls">
+    
+<input type="file" id="imageInput" accept="image/*" multiple>
+    <input type="text" id="titleInput" placeholder="Enter title">
+    <input type="text" id="descInput" placeholder="Enter description">
+    <button onclick="addCard()">Add Card</button>
+  </div>
+
+  <div class="card-container" id="card-container"></div>
+
+
+
+
+
+
+
+<script>
+function resizeImage(file, maxWidth, maxHeight, callback) {
+  const reader = new FileReader();
+  reader.onload = function (event) {
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement("canvas");
+      let width = img.width;
+      let height = img.height;
+
+      if (width > height) {
+        if (width > maxWidth) {
+          height *= maxWidth / width;
+          width = maxWidth;
+        }
+      } else {
+        if (height > maxHeight) {
+          width *= maxHeight / height;
+          height = maxHeight;
+        }
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.7);
+      callback(dataUrl);
+    };
+    img.src = event.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function addCard() {
+  const imageInput = document.getElementById("imageInput");
+  const title = document.getElementById("titleInput").value.trim();
+  const desc = document.getElementById("descInput").value.trim();
+  const container = document.getElementById("card-container");
+
+  if (!imageInput.files.length || !title || !desc) {
+    alert("Please select at least one image, and enter title and description!");
+    return;
+  }
+
+  let savedPhotos = JSON.parse(localStorage.getItem("photos")) || [];
+
+  Array.from(imageInput.files).forEach(file => {
+    resizeImage(file, 600, 400, (resizedData) => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+      card.innerHTML = `
+        <button class="delete-btn" onclick="this.parentElement.remove()">X</button>
+        <img src="${resizedData}" alt="User Image">
+        <div class="card-content">
+          <h3>${title}</h3>
+          <p>${desc}</p>
+        </div>
+      `;
+      container.appendChild(card);
+
+      savedPhotos.push({
+        img: resizedData,
+        title: title,
+        desc: desc
+      });
+      localStorage.setItem("photos", JSON.stringify(savedPhotos));
+    });
+  });
+
+  document.getElementById("titleInput").value = "";
+  document.getElementById("descInput").value = "";
+  imageInput.value = "";
+}
+</script>
+
+
+
+
+
+
+
+
+ 
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>

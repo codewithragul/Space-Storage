@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Storage</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+    <style>
+
+body {
+  margin: 0;
+  padding: 0;
+  background: url('space-bg.mp4') no-repeat center center fixed; /* or your bg style */
+  background-size: cover;
+  
+  overflow-y: auto; /* ✅ allows vertical scroll */
+  height: 100vh;
+}
+
+.card {
+  width: 250px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 12px;
+  text-align: center;
+}
+
+.card-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
+.delete-btn,
+.save-btn {
+  background-color: #e74c3c;
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.delete-btn:hover,
+.save-btn:hover {
+  background-color: #c0392b;
+}
+
+.save-btn {
+  background-color: #27ae60;
+}
+
+.save-btn:hover {
+  background-color: #219150;
+}
+
+
+
+
+        header {
+                      margin-top: 20px;
+
+            text-decoration: underline skyblue;
+            text-align: center;
+  font-family: "BBH Sans Bartle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 60PX;
+background: transparent;
+  backdrop-filter: blur(10px);
+  color: white;
+  text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff;
+  -webkit-text-stroke: 2px #00bfff;
+        }
+
+        .btn {
+            position: fixed;
+            margin-top: -60px;
+            color: white;
+            margin-left: 8px;
+        }
+
+       
+        .btn:hover {
+            color: white;
+            box-shadow: 0 8px 16px 0 black;
+            backdrop-filter: blur(10px);
+
+        }
+
+        .highlight li:hover {
+            color: white;
+            cursor: pointer;
+
+        }
+
+        .highlight ul {
+            gap: 10px;
+            list-style: none;
+        }
+
+        .highlight li {
+            margin-bottom: 20px;
+            font-size: 35px;
+        }
+
+        .highlight a {
+            text-decoration: none;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .highlight a:hover {
+           -webkit-text-stroke: 0.5px white;
+           color: transparent;
+        }
+
+       .offcanvas.offcanvas-start{
+  backdrop-filter: blur(20px);
+  background: transparent;
+  
+}
+        .btn-close {
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 16px 0 black;
+
+
+        }
+        .back-video{
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            height: 100vh;
+            width: 100vw;
+            object-fit: cover;
+            filter: brightness(0.7);
+           
+        }
+        h5{
+  color: white;
+ text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff;
+  -webkit-text-stroke: 2px #00bfff;
+}
+.btn-close{
+    color: white;
+    background-color: white;
+}
+
+ 
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+    .card {
+      background: white;
+      color: black;
+      border-radius: 10px;
+      overflow: hidden;
+      width: 250px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.5);
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content .btn{
+        background-color: red;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 10px;
+        position: relative;
+        margin-left: -100px;
+    }
+        .card-content .btn2{
+        background-color: green;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 10px;
+        position: relative;
+        float: right;
+    }
+
+    </style>
+
+
+</head>
+
+<body>
+    <div class="container">
+
+
+    <video autoplay loop muted playsinline class="back-video">
+      <source src="videos/earth.mp4" type="video/mp4">
+    </video>
+
+
+     <header>
+        <h2>SPACE STORAGE</h2>
+    </header>
+        </div>
+
+   
+
+    <button class="btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#staticBackdrop"
+        aria-controls="staticBackdrop">
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+    <div class="offcanvas offcanvas-start" data-bs-backdrop="static" tabindex="-1" id="staticBackdrop"
+        aria-labelledby="staticBackdropLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="staticBackdropLabel">SPACE STORAGE</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div>
+                <aside class="highlight" id="highlight">
+
+                    <ul>
+                        <li><i class="fa-solid fa-igloo"></i>   <a href="home.html">Home</a></li>
+                        <li><i class="fa-solid fa-image"></i>   <a href="photos.html">Photos</a></li>
+                        <li><i class="fa-solid fa-sd-card"></i>  <a href="savedphoto.html">Saved Photos</a></li>
+                        <li><i class="fa-solid fa-arrow-right-from-bracket"></i>   <a href="index.html">Logout</a></li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="card-container" id="saved-container">
+    </div>
+
+
+
+
+
+<script>
+const savedContainer = document.getElementById("saved-container");
+let savedPhotos = JSON.parse(localStorage.getItem("photos")) || [];
+
+const validPhotos = savedPhotos.filter(photo =>
+  photo && photo.img && photo.title && photo.desc
+);
+
+function displayPhotos() {
+  savedContainer.innerHTML = ""; 
+  if (validPhotos.length === 0) {
+    savedContainer.innerHTML = "<p style='color:white; text-align:center;'>No saved photos yet <br> Entha Photos Soom Illa.</p>";
+    return;
+  }
+
+  validPhotos.forEach((photo, index) => {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    card.innerHTML = `
+      <img src="${photo.img}" alt="Saved Image">
+      <div class="card-content">
+        <h3>${photo.title}</h3>
+        <p>${photo.desc}</p>
+        <div class="card-buttons">
+          <button class="save-btn" onclick="savePhoto(${index})">Save</button>
+          <button class="delete-btn" onclick="deletePhoto(${index})">Delete</button>
+        </div>
+      </div>
+    `;
+    savedContainer.appendChild(card);
+  });
+}
+
+function deletePhoto(index) {
+  validPhotos.splice(index, 1);
+  localStorage.setItem("photos", JSON.stringify(validPhotos));
+  displayPhotos();
+}
+
+function savePhoto(index) {
+  const photo = validPhotos[index];
+  const a = document.createElement("a");
+  a.href = photo.img;
+  a.download = photo.title || "image.jpg";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+displayPhotos();
+</script>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>
