@@ -221,3 +221,59 @@ h3{
  .content h1 {
     font-size: 18px;
   }
+  @media (max-width: 1024px) {
+
+  .Upload,
+  .lock h3,
+  .tags h3,
+  .access h3,
+  .share h3 {
+    margin-left: 40px;
+    margin-top: 40px;
+  }
+
+  .video1, .video2, .video3, .video4, .video5 {
+    margin: 30px auto;
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+
+  /* TEXT */
+  h3 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  /* VIDEOS STACK */
+  .video1,
+  .video2,
+  .video3,
+  .video4,
+  .video5 {
+    margin: 20px auto;
+    width: 90%;
+    height: auto;
+  }
+
+  /* REMOVE HARD MARGINS */
+  .Upload,
+  .lock h3,
+  .tags h3,
+  .access h3,
+  .share h3 {
+    margin: 20px auto;
+    text-align: center;
+  }
+
+  /* CONTROLS STACK */
+  .controls {
+    flex-direction: column;
+  }
+
+  /* FOOTER FIX */
+  footer {
+    position: relative;
+  }
+}
